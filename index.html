@@ -6,6 +6,23 @@
     <title>Rock Paraguaná | La Casa del Rock Falconiano</title>
     <meta name="description" content="Portal oficial de Rock Paraguaná. Noticias, eventos, cobertura fotográfica y memoria histórica de la escena rock y metal en el estado Falcón.">
     <meta name="theme-color" content="#0a0a0c">
+    <link rel="canonical" href="https://rockparaguana.vercel.app/">
+
+    <!-- Open Graph / WhatsApp / Redes Sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rockparaguana.vercel.app/">
+    <meta property="og:title" content="Rock Paraguaná | La Voz del Rock en Falcón">
+    <meta property="og:description" content="Portal oficial, coberturas en vivo y archivo histórico (+1.100 crónicas y afiches) de la escena rock y metal en Paraguaná y Venezuela.">
+    <meta property="og:image" content="https://rockparaguana.vercel.app/img/og_cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_VE">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rock Paraguaná | La Voz del Rock en Falcón">
+    <meta name="twitter:description" content="Portal oficial, coberturas en vivo y archivo histórico de la movida rock en Falcón.">
+    <meta name="twitter:image" content="https://rockparaguana.vercel.app/img/og_cover.jpg">
     
     <!-- Favicon & App Icons -->
     <link rel="icon" href="img/favicon.jpg" type="image/jpeg">
@@ -16,10 +33,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Rock Paraguaná">
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Oswald + Montserrat + JetBrains Mono para métricas técnicas) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;600;700&family=Montserrat:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -33,6 +50,7 @@
             --border-subtle: #24242e;
             --font-head: 'Oswald', sans-serif;
             --font-body: 'Montserrat', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
         }
 
         * {
@@ -47,6 +65,17 @@
             font-family: var(--font-body);
             overflow-x: hidden;
             line-height: 1.6;
+        }
+
+        /* Textura Film Grain cinematográfica (0KB Inline SVG Noise) */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
         /* ==================== SPLASH SCREEN (VIDEO PANTALLA COMPLETA RESPONSIVA) ==================== */
@@ -654,18 +683,21 @@
         }
 
         .card-event {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(22, 22, 28, 0.92) 0%, rgba(12, 12, 16, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
             overflow: hidden;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 18px 36px -14px rgba(0, 0, 0, 0.65);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, box-shadow 0.45s ease;
             position: relative;
         }
 
         .card-event:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent-red);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+            transform: translateY(-4px);
+            border-color: rgba(214, 0, 28, 0.45);
+            border-top-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 22px 42px -12px rgba(0,0,0,0.75);
         }
 
         .card-thumb {
@@ -727,8 +759,13 @@
         .card-text {
             color: var(--text-muted);
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.65;
             margin-bottom: 20px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-break: normal;
         }
 
         .card-link {
@@ -890,10 +927,12 @@
         /* ==================== SECCIÓN BIENVENIDA & HISTORIA ==================== */
         .history-section {
             background: radial-gradient(circle at top center, rgba(214, 0, 28, 0.12) 0%, transparent 70%), #0c0c10;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 20px;
             padding: 60px 45px;
-            margin-bottom: 70px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 24px 48px -18px rgba(0, 0, 0, 0.7);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -958,6 +997,10 @@
         .history-content {
             max-width: 860px;
             text-align: justify;
+            text-justify: inter-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-break: normal;
             margin: 0 auto;
         }
 
@@ -966,6 +1009,11 @@
             font-size: 15.5px;
             line-height: 1.85;
             margin-bottom: 20px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-break: normal;
         }
 
         .history-content p strong {
@@ -986,10 +1034,15 @@
 
         @media (max-width: 768px) {
             .history-section {
-                padding: 40px 20px;
+                padding: 36px 20px;
             }
-            .history-content {
-                text-align: left;
+            .history-content,
+            .history-content p {
+                text-align: justify;
+                text-justify: inter-word;
+                hyphens: none;
+                -webkit-hyphens: none;
+                word-break: normal;
             }
             .history-logo-badge img {
                 max-width: 220px;
@@ -999,7 +1052,8 @@
         /* ==================== SECCIÓN HISTÓRICA BLOGGER ==================== */
         .archive-banner {
             background: linear-gradient(135deg, #181822 0%, #0d0d12 100%);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 16px;
             padding: 45px 35px;
             display: flex;
@@ -1007,7 +1061,7 @@
             justify-content: space-between;
             gap: 30px;
             flex-wrap: wrap;
-            margin-top: 30px;
+            margin-top: 50px;
         }
 
         .archive-info h3 {
@@ -1023,17 +1077,24 @@
             color: var(--text-muted);
             max-width: 600px;
             font-size: 14px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-break: normal;
         }
 
-        /* ==================== BAÚL DE LOS RECUERDOS (DESCARGAS) ==================== */
+        /* ==================== BAÚL DE LOS RECUERDOS (BENTO ASIMÉTRICO) ==================== */
         .vault-section {
-            background: linear-gradient(180deg, #111116 0%, #08080a 100%);
-            border: 1px solid var(--border-subtle);
+            background: linear-gradient(180deg, rgba(19, 19, 25, 0.96) 0%, #08080a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 20px;
             padding: 50px 35px;
-            margin-top: 50px;
+            margin-top: 60px;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.7);
         }
 
         .vault-section::before {
@@ -1042,7 +1103,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 3px;
+            height: 2px;
             background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
         }
 
@@ -1064,51 +1125,139 @@
             font-size: 14px;
             max-width: 650px;
             margin: 8px auto 0;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-break: normal;
         }
 
         .vault-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 22px;
         }
 
         .vault-card {
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 12px;
-            padding: 24px;
+            background: linear-gradient(180deg, rgba(24, 26, 34, 0.75) 0%, rgba(12, 13, 18, 0.94) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 28px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: all 0.3s ease;
+            box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease;
+        }
+
+        .vault-card-featured {
+            grid-column: span 7;
+        }
+
+        .vault-card-audio {
+            grid-column: span 5;
         }
 
         .vault-card:hover {
-            border-color: var(--accent-red);
-            transform: translateY(-4px);
-            background: rgba(214, 0, 28, 0.04);
+            border-color: rgba(214, 0, 28, 0.45);
+            border-top-color: rgba(255, 255, 255, 0.32);
+            transform: translateY(-3px);
         }
 
-        .vault-icon {
-            font-size: 28px;
-            margin-bottom: 12px;
-            color: var(--accent-red);
+        .mono-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #d6d6e0;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 5px 11px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+
+        .mono-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-red);
+            box-shadow: 0 0 8px var(--accent-red);
+        }
+
+        .mono-dot.amber {
+            background: #f59e0b;
+            box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+        }
+
+        .mini-eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 16px;
+            padding: 2px 6px;
+            background: rgba(214, 0, 28, 0.1);
+            border: 1px solid rgba(214, 0, 28, 0.3);
+            border-radius: 4px;
+            margin-bottom: 16px;
+            margin-left: 8px;
+        }
+
+        .mini-eq-bar {
+            width: 3px;
+            background: var(--accent-red);
+            border-radius: 2px;
+            animation: eqPulse 1.1s ease-in-out infinite alternate;
+        }
+
+        .mini-eq-bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+        .mini-eq-bar:nth-child(2) { height: 12px; animation-delay: 0.2s; }
+        .mini-eq-bar:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+        .mini-eq-bar:nth-child(4) { height: 13px; animation-delay: 0.15s; }
+
+        @keyframes eqPulse {
+            0% { transform: scaleY(0.45); opacity: 0.65; }
+            100% { transform: scaleY(1); opacity: 1; }
+        }
+
+        .vault-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .vault-card-featured,
+            .vault-card-audio {
+                grid-column: span 12;
+            }
         }
 
         .vault-card h4 {
             font-family: var(--font-head);
-            font-size: 18px;
+            font-size: 20px;
             color: #fff;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .vault-card p {
             color: var(--text-muted);
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 16px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-break: normal;
         }
 
         .btn-download {
@@ -1214,14 +1363,15 @@
         }
 
         .archive-post-card {
-            background: #0d0d12;
+            background: linear-gradient(180deg, rgba(19, 19, 25, 0.92) 0%, #0b0b10 100%);
             border: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 12px;
             padding: 14px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
             overflow: hidden;
         }
 
@@ -1545,7 +1695,122 @@
         .timeline-desc {
             color: #b5b5c5;
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.65;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-break: normal;
+        }
+
+        /* ==================== CINTA DE AUTORIDAD ARQUITECTÓNICA ==================== */
+        .authority-strip {
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(10, 10, 14, 0.92);
+        }
+
+        .authority-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .authority-item {
+            position: relative;
+            padding: 22px 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .authority-item:last-child {
+            border-right: none;
+        }
+
+        .authority-cross {
+            position: absolute;
+            top: -9px;
+            left: -5px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .authority-val {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .authority-val span {
+            color: var(--accent-red);
+        }
+
+        .authority-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .authority-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .authority-item {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            }
+            .authority-item:nth-child(2n) {
+                border-right: none;
+            }
+            .authority-item:nth-last-child(-n+2) {
+                border-bottom: none;
+            }
+        }
+
+        /* ==================== EASTER EGGS GROW STUDIO ==================== */
+        @keyframes rpLogoPulseSpin {
+            0% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 18px rgba(214, 0, 28, 0.5)); }
+            45% { transform: scale(1.08) rotate(-3deg); filter: drop-shadow(0 0 36px rgba(214, 0, 28, 0.95)); }
+            100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 18px rgba(214, 0, 28, 0.5)); }
+        }
+
+        .brand-logo.logo-pulse-spin img {
+            animation: rpLogoPulseSpin 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .rp-easter-toast {
+            position: fixed;
+            top: 96px;
+            right: 24px;
+            z-index: 10000;
+            background: rgba(14, 14, 19, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 2px solid var(--accent-red);
+            border-radius: 12px;
+            padding: 14px 18px;
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .rp-easter-toast.show {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* ==================== REPRODUCTOR DE AUDIO FLOTANTE (ROCKOLA RP) ==================== */
@@ -1553,22 +1818,31 @@
             position: fixed;
             bottom: 20px;
             left: 50%;
-            transform: translateX(-50%);
+            transform: translate(-50%, 140%);
+            opacity: 0;
+            pointer-events: none;
             width: calc(100% - 40px);
             max-width: 600px;
-            background: rgba(14, 14, 18, 0.95);
+            background: rgba(14, 14, 18, 0.96);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(214, 0, 28, 0.4);
+            border: 1px solid rgba(214, 0, 28, 0.45);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 50px;
-            padding: 8px 18px;
+            padding: 10px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85), 0 0 20px rgba(214, 0, 28, 0.25);
             z-index: 999;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        .audio-player-bar.visible {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            pointer-events: auto;
         }
 
         .audio-player-info {
@@ -1698,6 +1972,10 @@
             }
             .btn-mobile-menu {
                 display: flex;
+                min-width: 44px;
+                min-height: 44px;
+                align-items: center;
+                justify-content: center;
             }
             .hero-title {
                 font-size: 38px;
@@ -1705,6 +1983,19 @@
             .archive-banner {
                 flex-direction: column;
                 text-align: center;
+            }
+            .archive-search,
+            .form-input {
+                font-size: 16px !important;
+            }
+            .btn-primary,
+            .btn-secondary,
+            .btn-download,
+            .year-pill {
+                min-height: 44px;
+            }
+            .vault-section {
+                padding: 36px 20px;
             }
         }
     </style>
@@ -1814,20 +2105,187 @@
         </div>
     </section>
 
+    <!-- ==================== CINTA DE AUTORIDAD ARQUITECTÓNICA ==================== -->
+    <div class="authority-strip" aria-label="Indicadores de Rock Paraguaná">
+        <div class="authority-grid">
+            <div class="authority-item">
+                <span class="authority-cross">+</span>
+                <span class="authority-val">20<span>+</span> AÑOS</span>
+                <span class="authority-label">2004 &ndash; 2026 &bull; Trayectoria</span>
+            </div>
+            <div class="authority-item">
+                <span class="authority-cross">+</span>
+                <span class="authority-val">1.104</span>
+                <span class="authority-label">Crónicas en Archivo</span>
+            </div>
+            <div class="authority-item">
+                <span class="authority-cross">+</span>
+                <span class="authority-val">180<span>+</span></span>
+                <span class="authority-label">Afiches &amp; Flyers</span>
+            </div>
+            <div class="authority-item">
+                <span class="authority-cross">+</span>
+                <span class="authority-val">FALCÓN <span>•</span> VZLA</span>
+                <span class="authority-label">Cobertura Regional &amp; Global</span>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== SECCIÓN DE EVENTOS & FOTOGRAFÍA ==================== -->
     <section class="section-container" id="eventos">
-        <!-- ==================== BIENVENIDA & NUESTRA HISTORIA ==================== -->
-        <div class="history-section" id="historia">
+        <div class="section-header" id="conciertos">
+            <p class="section-subtitle">Últimas Coberturas &amp; Noticias</p>
+            <h2 class="section-title">En Vivo &amp; En Escena</h2>
+        </div>
+
+        <div class="gallery-grid" id="gallery-container">
+            <!-- Los posts agregados desde Instagram aparecerán automáticamente aquí al inicio -->
+            <!-- Tarjeta 1: Relanzamiento Oficial -->
+            <article class="card-event">
+                <div class="card-thumb">
+                    <img src="img/hero_concert.jpg" alt="Relanzamiento Rock Paraguaná 2026" loading="lazy">
+                    <span class="card-badge">Oficial 2026</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-date">Relanzamiento Digital</p>
+                    <h3 class="card-title">Nueva Era: Rock Paraguaná</h3>
+                    <p class="card-text">Identidad renovada, portal de alta velocidad y rescate completo de más de dos décadas documentando los escenarios de Falcón y Venezuela.</p>
+                    <a href="#historia" class="card-link">Conocer Nuestra Historia &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Tarjeta 2: Coberturas en Instagram -->
+            <article class="card-event">
+                <div class="card-thumb">
+                    <img src="img/logo_vertical.png" alt="Coberturas Oficiales @rockparaguana" loading="lazy" style="object-fit: contain; background: #09090d; padding: 18px;">
+                    <span class="card-badge">En Redes</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-date">@rockparaguana</p>
+                    <h3 class="card-title">Coberturas &amp; Galerías en Vivo</h3>
+                    <p class="card-text">Sigue las crónicas recientes, anuncios de toques regionales, bandas emergentes y material audiovisual directo desde nuestro canal oficial.</p>
+                    <a href="https://www.instagram.com/rockparaguana/" target="_blank" rel="noopener noreferrer" class="card-link">Ver Cobertura en Instagram &rarr;</a>
+                </div>
+            </article>
+        </div>
+
+        <!-- ==================== EL BAÚL DE LOS RECUERDOS (GALERÍA & DESCARGAS) ==================== -->
+        <section class="vault-section" id="baul">
+            <div class="vault-header">
+                <h3>El Baúl de los Recuerdos: Galería de Afiches & Fotos</h3>
+                <p>Selecciona una banda o local histórico para ver y descargar sus afiches, volantes y fotografías originales rescatadas de la movida rock en Falcón y Venezuela.</p>
+                
+                <!-- Buscador Directo del Baúl -->
+                <div style="max-width: 550px; margin: 22px auto 0; position: relative;">
+                    <input type="text" id="baul-search-input" class="archive-search" style="width: 100%; box-sizing: border-box; padding: 13px 22px; font-size: 14px; background: rgba(0,0,0,0.6); border: 1px solid var(--accent-red); box-shadow: 0 0 15px rgba(214,0,28,0.25);" placeholder="🔍 Buscar afiche, banda o local en el baúl..." oninput="handleBaulSearch(this.value)">
+                </div>
+
+                <!-- Botones de Acceso Rápido por Banda y Local -->
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px;">
+                    <span style="color: var(--text-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; margin-right: 6px;">Locales:</span>
+                    <button class="year-pill" onclick="quickFilterArchive('Moe')">🍺 Moe's Bar (82)</button>
+                    <button class="year-pill" onclick="quickFilterArchive('Tuvaru')">🎸 Tuvaru (17)</button>
+                    <button class="year-pill" onclick="quickFilterArchive('Bar-Ril')">🍻 Bar-Ril</button>
+                    <button class="year-pill" onclick="quickFilterArchive('Nuestro Bar')">🎶 Nuestro Bar</button>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px;">
+                    <span style="color: var(--text-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; margin-right: 6px;">Bandas:</span>
+                    <button class="year-pill" onclick="quickFilterArchive('Maskhera')">⚡ Maskhera</button>
+                    <button class="year-pill" onclick="quickFilterArchive('Blasphemy')">🔥 Blasphemy (25)</button>
+                    <button class="year-pill" onclick="quickFilterArchive('Gillman')">🤘 Gillman (25)</button>
+                    <button class="year-pill" onclick="quickFilterArchive('Cuarto Magno')">⚡ Cuarto Magno</button>
+                    <button class="year-pill" onclick="quickFilterArchive('Etnica')">💀 Etnica</button>
+                    <button class="year-pill" onclick="quickFilterArchive('Luz Blanca')">⚡ Luz Blanca</button>
+                    <button class="year-pill" onclick="quickFilterArchive('Electrocirkus')">🎸 Electrocirkus</button>
+                </div>
+            </div>
+
+            <div class="vault-grid">
+                <!-- Tarjeta Protagonista (7 columnas): Pack Histórico Único y Honesto -->
+                <div class="vault-card vault-card-featured">
+                    <div>
+                        <span class="mono-badge"><span class="mono-dot"></span> ARCHIVO .ZIP &bull; 50.3 MB &bull; 2012&ndash;2020</span>
+                        <h4>Pack Histórico: Fotos &amp; 180+ Afiches de Colección</h4>
+                        <p>Compilado completo en alta resolución con galerías de toques íntimos en Moe's, Tuvaru, volantes originales y arte gráfico de los conciertos que marcaron época en Punto Fijo, Coro y toda Venezuela.</p>
+                    </div>
+                    <div class="vault-actions-row">
+                        <a href="descargas/RockParaguana_Pack_Flyers_Fotos_Historicas.zip" download="RockParaguana_Pack_Flyers_Fotos_Historicas.zip" class="btn-download">Descargar Pack Completo (.ZIP &bull; 50 MB)</a>
+                        <a href="#archivo" class="btn-secondary" style="padding: 9px 18px; font-size: 12px; display: inline-flex; align-items: center;">Explorar Online sin Descargar</a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Secundaria (5 columnas): Rockola RP con Micro-UI de Ecualizador -->
+                <div class="vault-card vault-card-audio">
+                    <div>
+                        <div style="display: flex; align-items: center; flex-wrap: wrap;">
+                            <span class="mono-badge"><span class="mono-dot amber"></span> AUDIO/ &bull; EN CURADURÍA</span>
+                            <div class="mini-eq-bars" aria-hidden="true">
+                                <span class="mini-eq-bar"></span>
+                                <span class="mini-eq-bar"></span>
+                                <span class="mini-eq-bar"></span>
+                                <span class="mini-eq-bar"></span>
+                            </div>
+                        </div>
+                        <h4>Rockola RP &bull; Archivo Sonoro</h4>
+                        <p>Estamos digitalizando y masterizando los demos inéditos y grabaciones en vivo de las bandas falconianas en formato MP3 para escucharlos directo desde aquí.</p>
+                    </div>
+                    <div class="vault-actions-row">
+                        <button type="button" class="btn-download" onclick="toggleRockolaAudio()" style="cursor: pointer;">Ver Estado de la Rockola</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Archivo Histórico Interactivo de Publicaciones Blogspot -->
+        <div class="archive-banner" id="archivo">
+            <div class="archive-info">
+                <h3>Memoria Histórica &bull; Más de 1.100 Publicaciones</h3>
+                <p>Rescatadas directamente de la base de datos original (2012–2020). Explora crónicas, afiches, toques y coberturas históricas de bandas regionales y nacionales.</p>
+            </div>
+            <a href="http://rockparaguana.blogspot.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">Visitar Blogspot Original</a>
+        </div>
+
+        <div class="archive-explorer-container">
+            <div class="archive-controls">
+                <input type="text" id="archive-search-input" class="archive-search" placeholder="🔍 Buscar por banda, evento, ciudad (ej: Maskhera, Punto Fijo, Moe's, Maracay...)" oninput="handleArchiveFilter()">
+                <div class="archive-year-pills" id="archive-year-filters">
+                    <button class="year-pill active" onclick="filterArchiveByYear('TODOS', this)">Todos (1104)</button>
+                    <button class="year-pill" onclick="filterArchiveByYear('2020', this)">2020</button>
+                    <button class="year-pill" onclick="filterArchiveByYear('2019', this)">2019</button>
+                    <button class="year-pill" onclick="filterArchiveByYear('2017', this)">2017</button>
+                    <button class="year-pill" onclick="filterArchiveByYear('2016', this)">2016</button>
+                    <button class="year-pill" onclick="filterArchiveByYear('2015', this)">2015</button>
+                    <button class="year-pill" onclick="filterArchiveByYear('2014', this)">2014</button>
+                    <button class="year-pill" onclick="filterArchiveByYear('2013', this)">2013</button>
+                    <button class="year-pill" onclick="filterArchiveByYear('2012', this)">2012</button>
+                </div>
+            </div>
+
+            <div class="archive-results-grid" id="archive-results">
+                <!-- Se inyectan dinámicamente con JavaScript -->
+            </div>
+
+            <div class="archive-pagination">
+                <button class="archive-btn-page" id="btn-page-prev" onclick="changeArchivePage(-1)" disabled>&larr; Anteriores</button>
+                <span id="archive-page-info" style="color: var(--text-muted); font-size: 12.5px; font-weight: 600;">Página 1 de 1</span>
+                <button class="archive-btn-page" id="btn-page-next" onclick="changeArchivePage(1)">Siguientes &rarr;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NUESTRA HISTORIA & LÍNEA DE TIEMPO ==================== -->
+    <section class="section-container" id="historia" style="padding-top: 20px;">
+        <div class="history-section">
             <div class="history-header">
                 <div class="history-logo-badge">
-                    <img src="img/logo_original_2012.png" alt="Primer Logo de Rock Paraguaná 2012">
+                    <img src="img/logo_original_2012.png" alt="Primer Logo de Rock Paraguaná 2012" loading="lazy">
                     <div>
                         <span class="history-tag">Identidad Original &bull; Circa 2012</span>
                     </div>
                 </div>
                 <h2>Nuestra Historia &bull; La Memoria del Rock <span>Falconiano</span></h2>
             </div>
-            
+
             <div class="history-content">
                 <p>
                     La historia de este portal comenzó a principios de los 2000s (2003–2004) en manos de <strong>Marvin Primera</strong> bajo el dominio original <em>rockparaguana.net</em>. Tiempo después, la página pasó a manos de mi hermano <strong>Jackson Petit</strong>, quien la adquirió junto a una gran colección de discos y CDs con respaldos de grabaciones, fotos y música inédita de las bandas pioneras de la época.
@@ -1867,152 +2325,17 @@
                     <div class="timeline-item">
                         <div class="timeline-dot"></div>
                         <span class="timeline-year">2013 &ndash; 2019</span>
-                        <h4 class="timeline-title">Época Dorada: Tuvaru, Moe's & Festivales</h4>
+                        <h4 class="timeline-title">Época Dorada: Tuvaru, Moe's &amp; Festivales</h4>
                         <p class="timeline-desc">Coberturas semanales en locales emblemáticos. Se suman corresponsalías de alto nivel: Calfran Sivira a nivel nacional y Jackson Petit en eventos internacionales.</p>
                     </div>
 
                     <div class="timeline-item">
                         <div class="timeline-dot"></div>
                         <span class="timeline-year">2020 &ndash; Presente</span>
-                        <h4 class="timeline-title">Nueva Era & Archivo Digital</h4>
+                        <h4 class="timeline-title">Nueva Era &amp; Archivo Digital</h4>
                         <p class="timeline-desc">Traspaso a redes sociales, rescate de más de 1.100 artículos y lanzamiento del nuevo portal web de alta tecnología para la posteridad.</p>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <div class="section-header" id="conciertos">
-            <p class="section-subtitle">Últimas Coberturas & Noticias</p>
-            <h2 class="section-title">En Vivo & En Escena</h2>
-        </div>
-
-        <div class="gallery-grid" id="gallery-container">
-            <!-- Los posts agregados desde Instagram aparecerán automáticamente aquí al inicio -->
-            <!-- Tarjeta 1: Nuevo Evento de Rock -->
-            <article class="card-event">
-                <div class="card-thumb">
-                    <img src="img/hero_concert.jpg" alt="Evento Rock">
-                    <span class="card-badge">Fotografía HD</span>
-                </div>
-                <div class="card-body">
-                    <p class="card-date">Septiembre 2026</p>
-                    <h3 class="card-title">En Vivo: Noche de Descarga</h3>
-                    <p class="card-text">Set fotográfico exclusivo capturando la energía, la distorsión y el público en tarima. Disfruta de la galería completa en alta definición.</p>
-                    <a href="#eventos" class="card-link">Ver Galería Completa &rarr;</a>
-                </div>
-            </article>
-
-            <!-- Tarjeta 2: Bandas Regionales -->
-            <article class="card-event">
-                <div class="card-thumb">
-                    <img src="img/logo_vertical.jpg" alt="Rock Paraguaná Badge">
-                    <span class="card-badge">Especial</span>
-                </div>
-                <div class="card-body">
-                    <p class="card-date">Movimiento Rock</p>
-                    <h3 class="card-title">Nueva Era: Rock Paraguaná</h3>
-                    <p class="card-text">Evolución de identidad, nuevo portal y preparación especial hacia el gran reencuentro de fin de año. El rock no se detiene.</p>
-                    <a href="#inicio" class="card-link">Conocer Más &rarr;</a>
-                </div>
-            </article>
-        </div>
-
-        <!-- ==================== EL BAÚL DE LOS RECUERDOS (GALERÍA & DESCARGAS) ==================== -->
-        <section class="vault-section" id="baul">
-            <div class="vault-header">
-                <h3>El Baúl de los Recuerdos: Galería de Afiches & Fotos</h3>
-                <p>Selecciona una banda o local histórico para ver y descargar sus afiches, volantes y fotografías originales rescatadas de la movida rock en Falcón y Venezuela.</p>
-                
-                <!-- Buscador Directo del Baúl -->
-                <div style="max-width: 550px; margin: 22px auto 0; position: relative;">
-                    <input type="text" id="baul-search-input" class="archive-search" style="width: 100%; box-sizing: border-box; padding: 13px 22px; font-size: 14px; background: rgba(0,0,0,0.6); border: 1px solid var(--accent-red); box-shadow: 0 0 15px rgba(214,0,28,0.25);" placeholder="🔍 Buscar afiche, banda o local en el baúl..." oninput="handleBaulSearch(this.value)">
-                </div>
-
-                <!-- Botones de Acceso Rápido por Banda y Local -->
-                <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px;">
-                    <span style="color: var(--text-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; margin-right: 6px;">Locales:</span>
-                    <button class="year-pill" onclick="quickFilterArchive('Moe')">🍺 Moe's Bar (82)</button>
-                    <button class="year-pill" onclick="quickFilterArchive('Tuvaru')">🎸 Tuvaru (17)</button>
-                    <button class="year-pill" onclick="quickFilterArchive('Bar-Ril')">🍻 Bar-Ril</button>
-                    <button class="year-pill" onclick="quickFilterArchive('Nuestro Bar')">🎶 Nuestro Bar</button>
-                </div>
-                <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px;">
-                    <span style="color: var(--text-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; display: flex; align-items: center; margin-right: 6px;">Bandas:</span>
-                    <button class="year-pill" onclick="quickFilterArchive('Maskhera')">⚡ Maskhera</button>
-                    <button class="year-pill" onclick="quickFilterArchive('Blasphemy')">🔥 Blasphemy (25)</button>
-                    <button class="year-pill" onclick="quickFilterArchive('Gillman')">🤘 Gillman (25)</button>
-                    <button class="year-pill" onclick="quickFilterArchive('Cuarto Magno')">⚡ Cuarto Magno</button>
-                    <button class="year-pill" onclick="quickFilterArchive('Etnica')">💀 Etnica</button>
-                    <button class="year-pill" onclick="quickFilterArchive('Luz Blanca')">⚡ Luz Blanca</button>
-                    <button class="year-pill" onclick="quickFilterArchive('Electrocirkus')">🎸 Electrocirkus</button>
-                </div>
-            </div>
-
-            <div class="vault-grid">
-                <div class="vault-card">
-                    <div>
-                        <div class="vault-icon">🎵</div>
-                        <h4>Música & Demos Inéditos</h4>
-                        <p>Grabaciones en vivo, riffs y pistas de bandas que tocaron en Moe's, Tuvaru y festivales regionales en Falcón.</p>
-                    </div>
-                    <button class="btn-download" onclick="toggleRockolaAudio()" style="border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-                        <span>▶️ Escuchar Rockola RP</span>
-                    </button>
-                </div>
-
-                <div class="vault-card">
-                    <div>
-                        <div class="vault-icon">📸</div>
-                        <h4>Álbum Fotográfico Histórico</h4>
-                        <p>Galerías completas de toques íntimos, público de la vieja guardia y presentaciones rescatadas de Blogspot.</p>
-                    </div>
-                    <a href="descargas/RockParaguana_Pack_Flyers_Fotos_Historicas.zip" download="RockParaguana_Fotos_Historicas.zip" class="btn-download">⬇️ Descargar Lote Completo (.ZIP)</a>
-                </div>
-
-                <div class="vault-card">
-                    <div>
-                        <div class="vault-icon">🎸</div>
-                        <h4>Afiches & Flyers de Colección</h4>
-                        <p>180+ afiches, volantes y arte gráfico de los conciertos que marcaron época en Punto Fijo, Coro y toda Venezuela.</p>
-                    </div>
-                    <a href="descargas/RockParaguana_Pack_Flyers_Fotos_Historicas.zip" download="RockParaguana_Flyers_Coleccion.zip" class="btn-download">⬇️ Descargar Pack de Flyers (.ZIP)</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Archivo Histórico Interactivo de Publicaciones Blogspot -->
-        <div class="archive-banner" id="archivo">
-            <div class="archive-info">
-                <h3>Memoria Histórica &bull; Más de 1.100 Publicaciones</h3>
-                <p>Rescatadas directamente de la base de datos original (2012–2020). Explora crónicas, afiches, toques y coberturas históricas de bandas regionales y nacionales.</p>
-            </div>
-            <a href="http://rockparaguana.blogspot.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">Visitar Blogspot Original</a>
-        </div>
-
-        <div class="archive-explorer-container">
-            <div class="archive-controls">
-                <input type="text" id="archive-search-input" class="archive-search" placeholder="🔍 Buscar por banda, evento, ciudad (ej: Maskhera, Punto Fijo, Moe's, Maracay...)" oninput="handleArchiveFilter()">
-                <div class="archive-year-pills" id="archive-year-filters">
-                    <button class="year-pill active" onclick="filterArchiveByYear('TODOS', this)">Todos (1104)</button>
-                    <button class="year-pill" onclick="filterArchiveByYear('2020', this)">2020</button>
-                    <button class="year-pill" onclick="filterArchiveByYear('2019', this)">2019</button>
-                    <button class="year-pill" onclick="filterArchiveByYear('2017', this)">2017</button>
-                    <button class="year-pill" onclick="filterArchiveByYear('2016', this)">2016</button>
-                    <button class="year-pill" onclick="filterArchiveByYear('2015', this)">2015</button>
-                    <button class="year-pill" onclick="filterArchiveByYear('2014', this)">2014</button>
-                    <button class="year-pill" onclick="filterArchiveByYear('2013', this)">2013</button>
-                    <button class="year-pill" onclick="filterArchiveByYear('2012', this)">2012</button>
-                </div>
-            </div>
-
-            <div class="archive-results-grid" id="archive-results">
-                <!-- Se inyectan dinámicamente con JavaScript -->
-            </div>
-
-            <div class="archive-pagination">
-                <button class="archive-btn-page" id="btn-page-prev" onclick="changeArchivePage(-1)" disabled>&larr; Anteriores</button>
-                <span id="archive-page-info" style="color: var(--text-muted); font-size: 12.5px; font-weight: 600;">Página 1 de 1</span>
-                <button class="archive-btn-page" id="btn-page-next" onclick="changeArchivePage(1)">Siguientes &rarr;</button>
             </div>
         </div>
     </section>
@@ -2056,29 +2379,31 @@
         </button>
 
         <p style="color: #8e8e9e; font-size: 13px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px;">
-            &copy; 2026 Rock Paraguaná &bull; Todos los derechos reservados.
+            &copy; <span id="footer-year">2026</span> Rock Paraguaná &bull; Todos los derechos reservados.
         </p>
-        <p class="footer-tag">Desarrollado con pasión por <a href="https://growstudioweb.vercel.app" target="_blank">Grow Studio</a> &bull; Paraguaná, Venezuela</p>
+        <p class="footer-tag">Desarrollado con pasión por <a href="https://growstudioweb.vercel.app" target="_blank" rel="noopener noreferrer">Grow Studio</a> &bull; Paraguaná, Venezuela</p>
     </footer>
 
+    <!-- Toast Easter Egg Grow Studio -->
+    <div id="rp-easter-toast" class="rp-easter-toast" role="status" aria-live="polite">
+        <strong style="color: var(--accent-red);">ROCK PARAGUANÁ × GROW STUDIO</strong><br>
+        <span>Más de 20 años manteniendo viva la escena en Falcón.</span>
+    </div>
+
     <!-- ==================== REPRODUCTOR DE AUDIO FLOTANTE (ROCKOLA RP) ==================== -->
-    <div id="rockola-player" class="audio-player-bar" style="display: none;">
+    <div id="rockola-player" class="audio-player-bar" role="region" aria-label="Estado de Rockola RP">
         <div class="audio-player-info">
-            <div class="audio-disc-icon">🎸</div>
+            <div class="audio-disc-icon">RP</div>
             <div class="audio-text">
-                <p id="rockola-track-title" class="audio-track-title">Riff Falconiano &bull; Demo En Vivo</p>
-                <p id="rockola-track-sub" class="audio-track-sub">Rock Paraguaná Archivo Sonoro</p>
+                <p id="rockola-track-title" class="audio-track-title">Rockola RP &bull; Curando Demos Inéditos</p>
+                <p id="rockola-track-sub" class="audio-track-sub">Próximamente MP3 reales en carpeta audio/</p>
             </div>
         </div>
         <div class="audio-controls">
-            <button class="btn-audio-action btn-audio-play" onclick="togglePlayAudio()" id="btn-audio-play" title="Reproducir / Pausar">
-                <span id="audio-play-icon">▶</span>
-            </button>
-            <button class="btn-audio-action" onclick="closeRockolaAudio()" title="Cerrar reproductor">
+            <button type="button" class="btn-audio-action" onclick="closeRockolaAudio()" title="Cerrar barra">
                 &times;
             </button>
         </div>
-        <!-- Elemento de audio sintético / demostrativo con sintetizador web audio rock o stream -->
         <audio id="rockola-audio-element" preload="none"></audio>
     </div>
 
@@ -2087,7 +2412,7 @@
         <div class="admin-box">
             <button class="admin-close" onclick="closeAdminModal()">&times;</button>
             <h3>Publicar Cobertura desde Instagram</h3>
-            <p>Pega el enlace de cualquier publicación o carrete de Instagram. El sistema lo vinculará automáticamente a la portada con su flyer y descripción.</p>
+            <p>Pega el enlace de cualquier publicación o carrete de Instagram. <strong style="color: #ff6b7d;">Nota:</strong> este modo guarda las tarjetas localmente en tu navegador actual (vista previa rápida).</p>
 
             <form id="insta-form" onsubmit="handleInstaSubmit(event)">
                 <div class="form-group">
@@ -2194,18 +2519,28 @@
                         });
                     }
 
-                    // Límite máximo de seguridad: a los 4.5 segundos se cierra pase lo que pase
-                    setTimeout(() => dismissSplash(false), 4500);
+                    // Límite máximo de seguridad anti-bloqueo: 2.2 segundos
+                    const splashMaxTimer = setTimeout(() => dismissSplash(false), 2200);
+                    ['keydown', 'wheel', 'touchstart'].forEach((evt) => {
+                        window.addEventListener(evt, () => {
+                            clearTimeout(splashMaxTimer);
+                            dismissSplash(false);
+                        }, { once: true, passive: true });
+                    });
                 } else {
                     setTimeout(() => dismissSplash(false), 800);
                 }
             }
+
+            const footerYearEl = document.getElementById('footer-year');
+            if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
 
             renderStoredPosts();
             checkSecretAccess();
             initArchiveExplorer();
             initScrollEffects();
             initPWAInstaller();
+            initEasterEggs();
         });
 
         // 2. Acceso Secreto mediante URL (#rockp o ?rockp) protegido por Clave
@@ -2234,15 +2569,29 @@
             }
         });
 
-        // Verificación de clave (por defecto 'rock2026', la puedes cambiar cuando quieras)
-        const ADMIN_PASS = 'rock2026';
+        // Verificación de clave mediante hash SHA-256 (sin contraseña en texto plano)
+        const ADMIN_PASS_HASH = '10e809b15b7708f65e0c8a9428da37eebe3c847dea28c709c5574415d23c7369';
 
-        function promptAdminPassword() {
+        async function sha256Hex(text) {
+            const data = new TextEncoder().encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer))
+                .map((b) => b.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        async function promptAdminPassword() {
             const pass = prompt('🔐 Ingrese la clave de administración de Rock Paraguaná:');
-            if (pass === ADMIN_PASS) {
-                openAdminModal();
-            } else if (pass !== null) {
-                alert('❌ Clave incorrecta. Acceso denegado.');
+            if (pass === null) return;
+            try {
+                const hashed = await sha256Hex(pass);
+                if (hashed === ADMIN_PASS_HASH) {
+                    openAdminModal();
+                } else {
+                    alert('❌ Clave incorrecta. Acceso denegado.');
+                }
+            } catch (err) {
+                alert('⚠️ Tu navegador no soporta verificación criptográfica en este contexto.');
             }
         }
 
@@ -2550,8 +2899,8 @@
             }, { passive: true });
 
             // Spy de secciones para iluminar enlace de navegación activo
-            const sections = document.querySelectorAll('section[id], .history-section[id]');
-            const navLinks = document.querySelectorAll('header nav a');
+            const sections = document.querySelectorAll('section[id], #archivo');
+            const navLinks = document.querySelectorAll('header nav a, .mobile-nav-drawer a');
 
             if ('IntersectionObserver' in window && sections.length > 0) {
                 const observer = new IntersectionObserver((entries) => {
@@ -2609,149 +2958,119 @@
             });
         }
 
-        // 12. Reproductor Flotante "Rockola RP" con Web Audio Synth Riff
-        let audioContext = null;
-        let isAudioPlaying = false;
-        let riffInterval = null;
-
-        const rockolaTracks = [
-            { title: "Riff Callejero - Punto Fijo Rock (En Vivo)", artist: "Paraguaná All-Stars" },
-            { title: "Vientos de Falcón - Demo Inédito 2008", artist: "Archivo Rock Paraguaná" },
-            { title: "Descarga Subterránea - Garaje Tape", artist: "Música & Demos RP" }
-        ];
-        let currentTrackIdx = 0;
-
+        // 12. Barra de Estado "Rockola RP" (lista para conectar archivos MP3 reales desde audio/)
         function toggleRockolaAudio() {
             const bar = document.getElementById('rockola-player');
             if (!bar) return;
-            bar.classList.add('visible');
-            if (!isAudioPlaying) {
-                togglePlayAudio();
-            }
+            bar.classList.toggle('visible');
         }
 
         function closeRockolaAudio() {
             const bar = document.getElementById('rockola-player');
+            const audioEl = document.getElementById('rockola-audio-element');
             if (bar) bar.classList.remove('visible');
-            if (isAudioPlaying) {
-                togglePlayAudio();
+            if (audioEl && !audioEl.paused) {
+                audioEl.pause();
             }
         }
 
-        function togglePlayAudio() {
-            if (isAudioPlaying) {
-                stopRockRiff();
-                isAudioPlaying = false;
-                updateAudioUI(false);
-            } else {
-                startRockRiff();
-                isAudioPlaying = true;
-                updateAudioUI(true);
-            }
-        }
+        // 13. Tríada de Easter Eggs Grow Studio (Consola F12 + 5 toques confeti + Long-press logo)
+        function initEasterEggs() {
+            // 1) Firma estilizada en consola F12
+            console.log(
+                '%c ROCK PARAGUANÁ %c × GROW STUDIO ',
+                'background:#d6001c;color:#fff;font-weight:900;padding:6px 10px;border-radius:4px 0 0 4px;font-family:monospace;',
+                'background:#121218;color:#f0f0f2;font-weight:700;padding:6px 10px;border:1px solid #d6001c;border-radius:0 4px 4px 0;font-family:monospace;'
+            );
 
-        function nextRockolaTrack() {
-            currentTrackIdx = (currentTrackIdx + 1) % rockolaTracks.length;
-            const track = rockolaTracks[currentTrackIdx];
-            const titleEl = document.getElementById('audio-track-title');
-            if (titleEl) titleEl.textContent = `${track.title} • ${track.artist}`;
-            if (isAudioPlaying) {
-                stopRockRiff();
-                startRockRiff();
-            }
-        }
+            const brandLogo = document.querySelector('header .brand-logo');
+            if (!brandLogo) return;
 
-        function updateAudioUI(playing) {
-            const btnPlay = document.querySelector('.btn-audio-play');
-            const disc = document.querySelector('.audio-disc-icon');
-            if (btnPlay) {
-                btnPlay.textContent = playing ? '⏸' : '▶';
-                btnPlay.title = playing ? 'Pausar' : 'Reproducir';
-            }
-            if (disc) {
-                disc.style.animationPlayState = playing ? 'running' : 'paused';
-            }
-        }
-
-        // Sintetizador de Riff Rockero mediante Web Audio API (cero dependencias de streaming externo)
-        function startRockRiff() {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!audioContext) {
-                    audioContext = new AudioCtx();
+            // 2) 5 toques / clics seguidos en el logo -> Confeti + Toast
+            let tapCount = 0;
+            let tapResetTimer = null;
+            brandLogo.addEventListener('click', (e) => {
+                tapCount++;
+                clearTimeout(tapResetTimer);
+                if (tapCount >= 5) {
+                    e.preventDefault();
+                    tapCount = 0;
+                    launchRockConfetti();
+                    showEasterToast();
+                } else {
+                    tapResetTimer = setTimeout(() => { tapCount = 0; }, 1200);
                 }
-                if (audioContext.state === 'suspended') {
-                    audioContext.resume();
-                }
+            });
 
-                // Patrón de notas de Power Chords en E menor (E, G, A, B, D)
-                const chords = [
-                    [82.41, 123.47, 164.81], // E power chord
-                    [82.41, 123.47, 164.81],
-                    [98.00, 146.83, 196.00], // G
-                    [110.00, 164.81, 220.00], // A
-                    [82.41, 123.47, 164.81],
-                    [123.47, 185.00, 246.94], // B
-                    [110.00, 164.81, 220.00]  // A
-                ];
-                let step = 0;
+            // 3) Long-press (650ms) en el logo -> Pulso + giro
+            let pressTimer = null;
+            const startPress = () => {
+                clearTimeout(pressTimer);
+                pressTimer = setTimeout(() => {
+                    brandLogo.classList.remove('logo-pulse-spin');
+                    void brandLogo.offsetWidth;
+                    brandLogo.classList.add('logo-pulse-spin');
+                }, 650);
+            };
+            const cancelPress = () => clearTimeout(pressTimer);
 
-                function playChord(chordFreqs) {
-                    if (!audioContext || audioContext.state === 'closed') return;
-                    const now = audioContext.currentTime;
-
-                    chordFreqs.forEach((freq) => {
-                        const osc = audioContext.createOscillator();
-                        const gain = audioContext.createGain();
-                        const distortion = audioContext.createWaveShaper();
-
-                        // Curva de distorsión rockera
-                        distortion.curve = makeDistortionCurve(50);
-                        distortion.oversample = '4x';
-
-                        osc.type = 'sawtooth';
-                        osc.frequency.setValueAtTime(freq, now);
-
-                        gain.gain.setValueAtTime(0.08, now);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-
-                        osc.connect(distortion);
-                        distortion.connect(gain);
-                        gain.connect(audioContext.destination);
-
-                        osc.start(now);
-                        osc.stop(now + 0.4);
-                    });
-                }
-
-                playChord(chords[0]);
-                riffInterval = setInterval(() => {
-                    step = (step + 1) % chords.length;
-                    playChord(chords[step]);
-                }, 400);
-
-            } catch (err) {
-                console.warn('Web Audio no disponible:', err);
-            }
+            brandLogo.addEventListener('mousedown', startPress);
+            brandLogo.addEventListener('touchstart', startPress, { passive: true });
+            ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach((evt) => {
+                brandLogo.addEventListener(evt, cancelPress);
+            });
         }
 
-        function stopRockRiff() {
-            if (riffInterval) {
-                clearInterval(riffInterval);
-                riffInterval = null;
-            }
+        function showEasterToast() {
+            const toast = document.getElementById('rp-easter-toast');
+            if (!toast) return;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3600);
         }
 
-        function makeDistortionCurve(amount) {
-            const k = typeof amount === 'number' ? amount : 50;
-            const n_samples = 44100;
-            const curve = new Float32Array(n_samples);
-            const deg = Math.PI / 180;
-            for (let i = 0; i < n_samples; ++i) {
-                const x = (i * 2) / n_samples - 1;
-                curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
+        function launchRockConfetti() {
+            const canvas = document.createElement('canvas');
+            canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10001;';
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            document.body.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            const colors = ['#d6001c', '#ffffff', '#ff4d64', '#9595a2'];
+            const pieces = Array.from({ length: 65 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 80,
+                w: 6 + Math.random() * 6,
+                h: 4 + Math.random() * 5,
+                vy: 3 + Math.random() * 4,
+                vx: (Math.random() - 0.5) * 3,
+                rot: Math.random() * Math.PI * 2,
+                vr: (Math.random() - 0.5) * 0.2,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+
+            let frame = 0;
+            function draw() {
+                frame++;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach((p) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vr;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                if (frame < 120) {
+                    requestAnimationFrame(draw);
+                } else {
+                    canvas.remove();
+                }
             }
-            return curve;
+            requestAnimationFrame(draw);
         }
     </script>
 </body>

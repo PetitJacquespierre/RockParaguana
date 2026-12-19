@@ -1,7 +1,7 @@
 {
   "name": "Rock Paraguaná",
   "short_name": "RockParaguaná",
-  "description": "Portal Oficial y Archivo del Rock en Falcón",
+  "description": "Portal Oficial & Movida Rock en Falcón",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#08080a",

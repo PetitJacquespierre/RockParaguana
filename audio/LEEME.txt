@@ -1,0 +1,8 @@
+﻿CARPETA DE AUDIO - ROCKOLA RP (ROCK PARAGUANÁ)
+=============================================
+Coloca aquí los archivos .mp3 de las bandas falconianas y demos inéditos
+(por ejemplo: banda_tema.mp3).
+
+Cuando los archivos estén guardados en esta carpeta, avísale al equipo de
+desarrollo / agente para conectar la lista de reproducción real en el
+reproductor flotante "Rockola RP" de index.html.
