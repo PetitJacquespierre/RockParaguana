@@ -1,0 +1,26 @@
+# Rock Paraguaná
+
+> Portal oficial, medio independiente y archivo histórico dedicado a documentar conciertos, bandas y cultura rock y metal en la Península de Paraguaná, estado Falcón y Venezuela.
+
+## Identidad y Trayectoria
+- **Fundación:** 2004 (por Marvin Primera bajo el dominio original `rockparaguana.net`, continuado por Jackson Petit y reactivado en 2012 por Jacquespierre Petit).
+- **Alcance geográfico:** Península de Paraguaná (Punto Fijo, Judibana, Los Taques), Coro, estado Falcón y cobertura de festivales en Venezuela y el exterior.
+- **Archivo histórico:** Más de 1.104 publicaciones rescatadas del período 2012–2020 y más de 180 afiches, volantes y fotografías de conciertos.
+
+## Secciones del Portal (`https://rockparaguana.vercel.app/`)
+- **Inicio (`#inicio`):** Portada oficial del portal de la movida rock falconiana.
+- **En Vivo & En Escena (`#eventos`):** Noticias, coberturas recientes, festivales y lanzamientos.
+- **El Baúl de los Recuerdos (`#baul`):** Filtros rápidos por locales y bandas emblemáticas, descarga del pack histórico y estado de Rockola RP.
+- **Archivo Histórico (`#archivo`):** Buscador en tiempo real sobre las 1.104 crónicas rescatadas de Blogspot (2012–2020) con visor de flyers.
+- **Nuestra Historia (`#historia`):** Relato completo y línea de tiempo desde 2003–2004 hasta la era digital actual.
+- **Preguntas Frecuentes (`#faq`):** Respuestas directas sobre cómo buscar material o anunciar eventos.
+
+## Locales y Bandas Emblemáticas Documentadas
+- **Locales:** Moe's Rock Bar (Punto Fijo), Tuvaru, Bar-Ril, Nuestro Bar.
+- **Bandas:** Maskhera, Blasphemy, Gillman, Cuarto Magno, Etnica, Luz Blanca, Electrocirkus, entre decenas de agrupaciones regionales y nacionales.
+
+## Canales Oficiales
+- **Web:** https://rockparaguana.vercel.app/
+- **Instagram:** https://www.instagram.com/rockparaguana/
+- **Facebook:** https://www.facebook.com/Rock.Paraguana
+- **Archivo Blogspot Original (2012–2020):** http://rockparaguana.blogspot.com

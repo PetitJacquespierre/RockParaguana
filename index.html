@@ -3,26 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paraguaná | La Casa del Rock Falconiano</title>
-    <meta name="description" content="Portal oficial de Rock Paraguaná. Noticias, eventos, cobertura fotográfica y memoria histórica de la escena rock y metal en el estado Falcón.">
+    <title>Rock Paraguaná | Portal Oficial del Rock y Metal en Falcón</title>
+    <meta name="description" content="Portal oficial de Rock Paraguaná: noticias, conciertos en Falcón, coberturas en vivo y archivo histórico con +1.100 crónicas y afiches de bandas en Venezuela.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="Jacquespierre Petit — Rock Paraguaná">
+    <meta name="keywords" content="Rock Paraguaná, rock en Falcón, rock venezolano, metal Falcón, conciertos Punto Fijo, conciertos Judibana, bandas de rock Paraguaná, archivo rock Venezuela">
+    <meta name="geo.region" content="VE-I">
+    <meta name="geo.placename" content="Punto Fijo, Península de Paraguaná, Falcón, Venezuela">
     <meta name="theme-color" content="#0a0a0c">
     <link rel="canonical" href="https://rockparaguana.vercel.app/">
 
     <!-- Open Graph / WhatsApp / Redes Sociales -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rock Paraguaná">
     <meta property="og:url" content="https://rockparaguana.vercel.app/">
-    <meta property="og:title" content="Rock Paraguaná | La Voz del Rock en Falcón">
+    <meta property="og:title" content="Rock Paraguaná | Portal Oficial del Rock y Metal en Falcón">
     <meta property="og:description" content="Portal oficial, coberturas en vivo y archivo histórico (+1.100 crónicas y afiches) de la escena rock y metal en Paraguaná y Venezuela.">
     <meta property="og:image" content="https://rockparaguana.vercel.app/img/og_cover.jpg">
+    <meta property="og:image:alt" content="Rock Paraguaná — Portal Oficial del Rock y Metal en Falcón">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="es_VE">
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Rock Paraguaná | La Voz del Rock en Falcón">
+    <meta name="twitter:title" content="Rock Paraguaná | Portal Oficial del Rock y Metal en Falcón">
     <meta name="twitter:description" content="Portal oficial, coberturas en vivo y archivo histórico de la movida rock en Falcón.">
     <meta name="twitter:image" content="https://rockparaguana.vercel.app/img/og_cover.jpg">
+
+    <!-- Schema.org JSON-LD (SEO Semántico + GEO/AEO para Google y Motores de IA) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "NewsMediaOrganization",
+          "@id": "https://rockparaguana.vercel.app/#organization",
+          "name": "Rock Paraguaná",
+          "alternateName": "Rock Paraguana",
+          "url": "https://rockparaguana.vercel.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://rockparaguana.vercel.app/img/logo_horizontal_transparente.png"
+          },
+          "image": "https://rockparaguana.vercel.app/img/og_cover.jpg",
+          "foundingDate": "2004",
+          "founder": {
+            "@type": "Person",
+            "name": "Jacquespierre Petit"
+          },
+          "description": "Portal oficial, medio independiente y archivo histórico dedicado a documentar conciertos, bandas y cultura rock y metal en la Península de Paraguaná, estado Falcón y Venezuela desde 2004.",
+          "areaServed": [
+            { "@type": "Place", "name": "Península de Paraguaná, Falcón, Venezuela" },
+            { "@type": "Place", "name": "Punto Fijo, Falcón, Venezuela" },
+            { "@type": "Place", "name": "Judibana, Falcón, Venezuela" },
+            { "@type": "Place", "name": "Coro, Falcón, Venezuela" },
+            { "@type": "Country", "name": "Venezuela" }
+          ],
+          "sameAs": [
+            "https://www.instagram.com/rockparaguana/",
+            "https://www.facebook.com/Rock.Paraguana",
+            "http://rockparaguana.blogspot.com"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://rockparaguana.vercel.app/#website",
+          "url": "https://rockparaguana.vercel.app/",
+          "name": "Rock Paraguaná",
+          "inLanguage": "es-VE",
+          "publisher": { "@id": "https://rockparaguana.vercel.app/#organization" }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://rockparaguana.vercel.app/#webpage",
+          "url": "https://rockparaguana.vercel.app/",
+          "name": "Rock Paraguaná | Portal Oficial del Rock y Metal en Falcón",
+          "isPartOf": { "@id": "https://rockparaguana.vercel.app/#website" },
+          "about": [
+            { "@type": "Thing", "name": "Rock venezolano" },
+            { "@type": "Thing", "name": "Heavy Metal en Falcón" },
+            { "@type": "Thing", "name": "Archivo histórico musical de Paraguaná" }
+          ],
+          "description": "Portal oficial de Rock Paraguaná con coberturas en vivo y archivo digital de más de 1.104 publicaciones y 180 afiches rescatados entre 2012 y 2020."
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://rockparaguana.vercel.app/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué es Rock Paraguaná?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rock Paraguaná es el portal oficial y archivo histórico independiente dedicado a documentar conciertos, bandas y cultura rock y metal en la Península de Paraguaná, el estado Falcón y Venezuela desde 2004."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo busco fotos, afiches o crónicas de una banda en el archivo histórico?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Puedes usar el buscador en tiempo real o los filtros por año, local y banda en las secciones El Baúl y Archivo Histórico para consultar las 1.104 publicaciones rescatadas entre 2012 y 2020 y ampliar o descargar sus flyers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo puedo anunciar un toque, festival o enviar material de mi banda?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Escríbenos por mensaje directo a @rockparaguana en Instagram o Facebook enviando el flyer oficial, fecha, lugar, cartel de bandas participantes y enlaces de tu proyecto."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué pasó con el blog original rockparaguana.blogspot.com?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Todo el historial publicado entre 2012 y 2020 en rockparaguana.blogspot.com fue rescatado e indexado dentro de este portal web para preservar la memoria del rock falconiano."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     
     <!-- Favicon & App Icons -->
     <link rel="icon" href="img/favicon.jpg" type="image/jpeg">
@@ -856,7 +961,7 @@
             color: #fff;
         }
 
-        .admin-box h3 {
+        .admin-box .admin-modal-title {
             font-family: var(--font-head);
             font-size: 24px;
             color: #fff;
@@ -1064,7 +1169,7 @@
             margin-top: 50px;
         }
 
-        .archive-info h3 {
+        .archive-info h2 {
             font-family: var(--font-head);
             font-size: 26px;
             color: #fff;
@@ -1112,7 +1217,7 @@
             margin-bottom: 35px;
         }
 
-        .vault-header h3 {
+        .vault-header h2 {
             font-family: var(--font-head);
             font-size: 30px;
             color: #fff;
@@ -1239,7 +1344,7 @@
             }
         }
 
-        .vault-card h4 {
+        .vault-card h3 {
             font-family: var(--font-head);
             font-size: 20px;
             color: #fff;
@@ -1813,6 +1918,79 @@
             transform: translateY(0);
         }
 
+        /* ==================== SECCIÓN FAQ SEO / AEO ==================== */
+        .faq-section {
+            max-width: 960px;
+            margin: 0 auto 30px;
+            padding: 20px 24px 60px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: linear-gradient(180deg, rgba(20, 20, 26, 0.92) 0%, rgba(11, 11, 15, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .faq-item[open] {
+            border-color: rgba(214, 0, 28, 0.45);
+        }
+
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 18px 22px;
+            font-family: var(--font-head);
+            font-size: 17px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 44px;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            font-family: var(--font-mono);
+            font-size: 18px;
+            color: var(--accent-red);
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 22px 20px;
+            color: #b8b8c8;
+            font-size: 14px;
+            line-height: 1.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 14px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-break: normal;
+        }
+
         /* ==================== REPRODUCTOR DE AUDIO FLOTANTE (ROCKOLA RP) ==================== */
         .audio-player-bar {
             position: fixed;
@@ -2086,6 +2264,7 @@
     </div>
 
     <!-- ==================== HERO CON VIDEO O FONDO DE CONCIERTO ==================== -->
+    <main>
     <section class="hero" id="inicio">
         <!-- Video animado en bucle con imagen hero_concert.jpg como póster y respaldo garantizado -->
         <video class="hero-media" autoplay loop muted playsinline poster="img/hero_concert.jpg" preload="auto">
@@ -2172,7 +2351,7 @@
         <!-- ==================== EL BAÚL DE LOS RECUERDOS (GALERÍA & DESCARGAS) ==================== -->
         <section class="vault-section" id="baul">
             <div class="vault-header">
-                <h3>El Baúl de los Recuerdos: Galería de Afiches & Fotos</h3>
+                <h2>El Baúl de los Recuerdos: Afiches y Fotos del Rock en Falcón</h2>
                 <p>Selecciona una banda o local histórico para ver y descargar sus afiches, volantes y fotografías originales rescatadas de la movida rock en Falcón y Venezuela.</p>
                 
                 <!-- Buscador Directo del Baúl -->
@@ -2205,7 +2384,7 @@
                 <div class="vault-card vault-card-featured">
                     <div>
                         <span class="mono-badge"><span class="mono-dot"></span> ARCHIVO .ZIP &bull; 50.3 MB &bull; 2012&ndash;2020</span>
-                        <h4>Pack Histórico: Fotos &amp; 180+ Afiches de Colección</h4>
+                        <h3>Pack Histórico: Fotos &amp; 180+ Afiches de Colección</h3>
                         <p>Compilado completo en alta resolución con galerías de toques íntimos en Moe's, Tuvaru, volantes originales y arte gráfico de los conciertos que marcaron época en Punto Fijo, Coro y toda Venezuela.</p>
                     </div>
                     <div class="vault-actions-row">
@@ -2226,7 +2405,7 @@
                                 <span class="mini-eq-bar"></span>
                             </div>
                         </div>
-                        <h4>Rockola RP &bull; Archivo Sonoro</h4>
+                        <h3>Rockola RP &bull; Archivo Sonoro</h3>
                         <p>Estamos digitalizando y masterizando los demos inéditos y grabaciones en vivo de las bandas falconianas en formato MP3 para escucharlos directo desde aquí.</p>
                     </div>
                     <div class="vault-actions-row">
@@ -2239,7 +2418,7 @@
         <!-- Archivo Histórico Interactivo de Publicaciones Blogspot -->
         <div class="archive-banner" id="archivo">
             <div class="archive-info">
-                <h3>Memoria Histórica &bull; Más de 1.100 Publicaciones</h3>
+                <h2>Archivo Histórico del Rock en Falcón &bull; 1.104 Publicaciones</h2>
                 <p>Rescatadas directamente de la base de datos original (2012–2020). Explora crónicas, afiches, toques y coberturas históricas de bandas regionales y nacionales.</p>
             </div>
             <a href="http://rockparaguana.blogspot.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">Visitar Blogspot Original</a>
@@ -2311,28 +2490,28 @@
                     <div class="timeline-item">
                         <div class="timeline-dot"></div>
                         <span class="timeline-year">2003 &ndash; 2004</span>
-                        <h4 class="timeline-title">El Origen Pionero</h4>
+                        <h3 class="timeline-title">El Origen Pionero</h3>
                         <p class="timeline-desc">Marvin Primera funda el dominio original <em>rockparaguana.net</em>. Archivo discográfico y grabaciones de las primeras bandas de la península.</p>
                     </div>
 
                     <div class="timeline-item">
                         <div class="timeline-dot"></div>
                         <span class="timeline-year">10 de Abril 2012</span>
-                        <h4 class="timeline-title">El Renacimiento con Logo Tributo</h4>
+                        <h3 class="timeline-title">El Renacimiento con Logo Tributo</h3>
                         <p class="timeline-desc">Jacquespierre Petit reactiva la iniciativa con el legendario logo tributo a Pantera, saliendo a fotografiar y reseñar los escenarios.</p>
                     </div>
 
                     <div class="timeline-item">
                         <div class="timeline-dot"></div>
                         <span class="timeline-year">2013 &ndash; 2019</span>
-                        <h4 class="timeline-title">Época Dorada: Tuvaru, Moe's &amp; Festivales</h4>
+                        <h3 class="timeline-title">Época Dorada: Tuvaru, Moe's &amp; Festivales</h3>
                         <p class="timeline-desc">Coberturas semanales en locales emblemáticos. Se suman corresponsalías de alto nivel: Calfran Sivira a nivel nacional y Jackson Petit en eventos internacionales.</p>
                     </div>
 
                     <div class="timeline-item">
                         <div class="timeline-dot"></div>
                         <span class="timeline-year">2020 &ndash; Presente</span>
-                        <h4 class="timeline-title">Nueva Era &amp; Archivo Digital</h4>
+                        <h3 class="timeline-title">Nueva Era &amp; Archivo Digital</h3>
                         <p class="timeline-desc">Traspaso a redes sociales, rescate de más de 1.100 artículos y lanzamiento del nuevo portal web de alta tecnología para la posteridad.</p>
                     </div>
                 </div>
@@ -2340,12 +2519,43 @@
         </div>
     </section>
 
+    <!-- ==================== PREGUNTAS FRECUENTES (SEO / GEO / AEO) ==================== -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+        <div class="section-header" style="margin-bottom: 32px;">
+            <p class="section-subtitle">Guía Rápida del Portal</p>
+            <h2 class="section-title" id="faq-heading">Preguntas Frecuentes sobre Rock Paraguaná</h2>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>¿Qué es Rock Paraguaná?</summary>
+                <p class="faq-answer">Rock Paraguaná es el portal oficial y archivo histórico independiente dedicado a documentar conciertos, bandas y cultura rock y metal en la Península de Paraguaná, el estado Falcón y Venezuela desde 2004.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Cómo busco fotos, afiches o crónicas de una banda en el archivo?</summary>
+                <p class="faq-answer">Puedes usar el buscador en tiempo real o los filtros por año, local y banda en las secciones El Baúl y Archivo Histórico para consultar las 1.104 publicaciones rescatadas entre 2012 y 2020 y ampliar o descargar sus flyers.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Cómo puedo anunciar un toque, festival o enviar material de mi banda?</summary>
+                <p class="faq-answer">Escríbenos por mensaje directo a @rockparaguana en Instagram o Facebook enviando el flyer oficial, fecha, lugar, cartel de bandas participantes y enlaces de tu proyecto.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Qué pasó con el blog original rockparaguana.blogspot.com?</summary>
+                <p class="faq-answer">Todo el historial publicado entre 2012 y 2020 en rockparaguana.blogspot.com fue rescatado e indexado dentro de este portal web para preservar la memoria del rock falconiano sin perder ni una sola crónica.</p>
+            </details>
+        </div>
+    </section>
+    </main>
+
     <!-- ==================== FOOTER ==================== -->
     <footer>
         <div class="footer-logo" title="Rock Paraguaná">
             <img src="img/isotipo_rp_transparente.png" alt="Rock Paraguaná">
         </div>
-        <h4 class="footer-brand">Rock Paraguaná</h4>
+        <p class="footer-brand">Rock Paraguaná</p>
         <p class="footer-copy">Más de una década apoyando el talento nacional y regional.</p>
         
         <div class="social-footer-group">
@@ -2411,7 +2621,7 @@
     <div id="admin-modal" class="admin-modal">
         <div class="admin-box">
             <button class="admin-close" onclick="closeAdminModal()">&times;</button>
-            <h3>Publicar Cobertura desde Instagram</h3>
+            <p class="admin-modal-title">Publicar Cobertura desde Instagram</p>
             <p>Pega el enlace de cualquier publicación o carrete de Instagram. <strong style="color: #ff6b7d;">Nota:</strong> este modo guarda las tarjetas localmente en tu navegador actual (vista previa rápida).</p>
 
             <form id="insta-form" onsubmit="handleInstaSubmit(event)">
@@ -2450,7 +2660,7 @@
         <div class="flyer-lightbox-box" onclick="event.stopPropagation()">
             <button class="flyer-lightbox-close" onclick="closeFlyerLightbox()">&times;</button>
             <img src="" id="flyer-lightbox-img" alt="Flyer Rock Paraguaná" class="flyer-lightbox-img">
-            <h4 id="flyer-lightbox-title" class="flyer-lightbox-title"></h4>
+            <p id="flyer-lightbox-title" class="flyer-lightbox-title"></p>
             <div style="display: flex; gap: 10px; margin-top: 14px;">
                 <a href="" id="flyer-lightbox-download" download="flyer_rock_paraguana.jpg" target="_blank" class="btn-download" style="padding: 7px 16px; font-size: 11px;">⬇️ Descargar Esta Foto</a>
                 <a href="" id="flyer-lightbox-postlink" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 7px 16px; font-size: 11px;">Ver Nota Original</a>
@@ -2796,7 +3006,7 @@
                             ${imgThumb}
                             <div>
                                 <span class="archive-post-date">${item.date || item.year}</span>
-                                <h4 class="archive-post-title">${item.title}</h4>
+                                <h3 class="archive-post-title">${item.title}</h3>
                                 <p class="archive-post-snippet">${item.snippet}</p>
                             </div>
                             <div class="archive-card-actions">

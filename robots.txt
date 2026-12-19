@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /backup_blogger/
+Disallow: /kit_prensa_logo/
+
+Sitemap: https://rockparaguana.vercel.app/sitemap.xml
