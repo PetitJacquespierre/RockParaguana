@@ -29,4 +29,14 @@
       <image:title>The Family Bronx 2026 — Judibana</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://rockparaguana.vercel.app/notas/navidad-y-ruido-2026.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://rockparaguana.vercel.app/img/flyer_navidad_y_ruido_2026.jpg</image:loc>
+      <image:title>Navidad y Ruido — Punto Fijo</image:title>
+    </image:image>
+  </url>
 </urlset>
