@@ -133,6 +133,40 @@
               }
             }
           ]
+        },
+        {
+          "@type": "MusicEvent",
+          "@id": "https://rockparaguana.vercel.app/#the-family-bronx-2026",
+          "name": "The Family Bronx 2026 — Judibana",
+          "description": "Festival tradicional de rock en Judibana desde 1999 con siete bandas en tarima, stands y centro de acopio de botellas plásticas para ecoladrillos del Zoológico de Paraguaná. Rock Paraguaná participa como Medio Aliado Oficial.",
+          "startDate": "2026-12-26T17:00:00-04:00",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "image": "https://rockparaguana.vercel.app/img/flyer_the_family_bronx_2026.jpg",
+          "location": {
+            "@type": "Place",
+            "name": "Calle entre el Estadio y el Club Judibana",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Judibana",
+              "addressRegion": "Falcón",
+              "addressCountry": "VE"
+            }
+          },
+          "performer": [
+            { "@type": "MusicGroup", "name": "Violeta Rox" },
+            { "@type": "MusicGroup", "name": "Los Walkman" },
+            { "@type": "MusicGroup", "name": "No Refuse" },
+            { "@type": "MusicGroup", "name": "Arsene" },
+            { "@type": "MusicGroup", "name": "Rocktender" },
+            { "@type": "MusicGroup", "name": "Sally" },
+            { "@type": "MusicGroup", "name": "Derna" }
+          ],
+          "organizer": {
+            "@type": "Organization",
+            "name": "The Family Bronx",
+            "sameAs": "https://www.instagram.com/familybronxofficial/"
+          }
         }
       ]
     }
@@ -2185,6 +2219,205 @@
                 padding: 36px 20px;
             }
         }
+
+        /* ==================== EVENTO DESTACADO (SPOTLIGHT ASIMÉTRICO) ==================== */
+        .featured-event-spotlight {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 32px;
+            background: radial-gradient(circle at top right, rgba(214, 0, 28, 0.14) 0%, transparent 55%),
+                        linear-gradient(180deg, rgba(22, 24, 32, 0.88) 0%, rgba(11, 11, 15, 0.98) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 34px;
+            box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 24px 48px -16px rgba(0, 0, 0, 0.75);
+            align-items: center;
+        }
+
+        .spotlight-media {
+            grid-column: span 5;
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #070709;
+            cursor: pointer;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+        }
+
+        .spotlight-media:hover {
+            transform: translateY(-4px);
+            border-color: rgba(214, 0, 28, 0.65);
+        }
+
+        .spotlight-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .spotlight-zoom-hint {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(8, 8, 10, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.04em;
+        }
+
+        .spotlight-info {
+            grid-column: span 7;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .alliance-lockup {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .alliance-lockup img {
+            height: 54px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 14px rgba(214, 0, 28, 0.45));
+        }
+
+        .spotlight-title {
+            font-family: var(--font-head);
+            font-size: clamp(26px, 3.2vw, 34px);
+            line-height: 1.15;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .spotlight-title span {
+            color: var(--accent-red);
+        }
+
+        .spotlight-desc {
+            color: #c2c2d0;
+            font-size: 14.5px;
+            line-height: 1.75;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-break: normal;
+        }
+
+        .lineup-block-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-red);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .lineup-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .lineup-pill {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #f0f0f2;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 5px 11px;
+            border-radius: 6px;
+            letter-spacing: 0.03em;
+        }
+
+        .event-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(8, 8, 10, 0.55);
+        }
+
+        .event-meta-cell {
+            padding: 12px 14px;
+            border-right: 1px solid rgba(255, 255, 255, 0.07);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .event-meta-cell:nth-child(2n) {
+            border-right: none;
+        }
+
+        .event-meta-cell:nth-last-child(-n+2) {
+            border-bottom: none;
+        }
+
+        .event-meta-k {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--accent-red);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 3px;
+        }
+
+        .event-meta-v {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #f0f0f2;
+            line-height: 1.4;
+        }
+
+        .spotlight-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 900px) {
+            .featured-event-spotlight {
+                padding: 20px;
+                gap: 22px;
+            }
+            .spotlight-media,
+            .spotlight-info {
+                grid-column: span 12;
+            }
+            .event-meta-grid {
+                grid-template-columns: 1fr;
+            }
+            .event-meta-cell {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+            }
+            .event-meta-cell:last-child {
+                border-bottom: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2328,6 +2561,64 @@
             <p class="section-subtitle">Últimas Coberturas &amp; Noticias</p>
             <h2 class="section-title">En Vivo &amp; En Escena</h2>
         </div>
+
+        <!-- Evento Destacado: The Family Bronx 2026 (Alianza Oficial) -->
+        <article class="featured-event-spotlight" aria-label="Evento destacado The Family Bronx 2026">
+            <div class="spotlight-media" onclick="openFlyerLightbox(encodeURIComponent('img/flyer_the_family_bronx_2026.jpg'), encodeURIComponent('The Family Bronx 2026 — Judibana (Sábado 26 de Diciembre)'), encodeURIComponent('https://www.instagram.com/familybronxofficial/'))">
+                <img src="img/flyer_the_family_bronx_2026.jpg" alt="Flyer oficial The Family Bronx 2026 en Judibana" loading="lazy">
+                <span class="spotlight-zoom-hint">Ampliar Flyer</span>
+            </div>
+
+            <div class="spotlight-info">
+                <div class="alliance-lockup">
+                    <img src="img/logo_vertical.png" alt="Rock Paraguaná Medio Aliado Oficial" loading="lazy">
+                    <span class="mono-badge" style="margin-bottom: 0;"><span class="mono-dot"></span> MEDIO ALIADO OFICIAL &bull; SÁBADO 26 DIC 2026</span>
+                </div>
+
+                <h3 class="spotlight-title">The Family Bronx <span>2026</span> &bull; Judibana</h3>
+
+                <p class="spotlight-desc">
+                    Más que un festival de rock, toda una tradición en Judibana desde 1999. Rock Paraguaná se une como medio aliado oficial para acompañar una noche de descarga en vivo con siete bandas regionales, stands, Polar y una causa solidaria clave: el evento funcionará como centro de acopio para el Zoológico de Paraguaná recolectando botellas plásticas limpias de 1,5L y 2L destinadas a ecoladrillos para su cerca.
+                </p>
+
+                <div>
+                    <p class="lineup-block-label">Cartel de Bandas Invitadas</p>
+                    <div class="lineup-pills">
+                        <span class="lineup-pill">Violeta Rox</span>
+                        <span class="lineup-pill">Los Walkman</span>
+                        <span class="lineup-pill">No Refuse</span>
+                        <span class="lineup-pill">Arsene</span>
+                        <span class="lineup-pill">Rocktender</span>
+                        <span class="lineup-pill">Sally</span>
+                        <span class="lineup-pill">Derna</span>
+                    </div>
+                </div>
+
+                <div class="event-meta-grid">
+                    <div class="event-meta-cell">
+                        <span class="event-meta-k">Fecha &amp; Hora</span>
+                        <span class="event-meta-v">Sábado 26 de Diciembre &bull; Desde las 5:00 PM</span>
+                    </div>
+                    <div class="event-meta-cell">
+                        <span class="event-meta-k">Ubicación</span>
+                        <span class="event-meta-v">Calle entre el Estadio y el Club Judibana</span>
+                    </div>
+                    <div class="event-meta-cell">
+                        <span class="event-meta-k">Organiza</span>
+                        <span class="event-meta-v">@familybronxofficial &bull; Stands &amp; Polar</span>
+                    </div>
+                    <div class="event-meta-cell">
+                        <span class="event-meta-k">Acopio Zoo Paraguaná</span>
+                        <span class="event-meta-v">Trae botellas limpias de 1,5L y 2L</span>
+                    </div>
+                </div>
+
+                <div class="spotlight-actions">
+                    <a href="https://www.instagram.com/familybronxofficial/" target="_blank" rel="noopener noreferrer" class="btn-primary">Seguir a @familybronxofficial</a>
+                    <button type="button" class="btn-secondary" style="cursor: pointer;" onclick="openFlyerLightbox(encodeURIComponent('img/flyer_the_family_bronx_2026.jpg'), encodeURIComponent('The Family Bronx 2026 — Judibana (Sábado 26 de Diciembre)'), encodeURIComponent('https://www.instagram.com/familybronxofficial/'))">Ampliar Flyer Oficial</button>
+                </div>
+            </div>
+        </article>
 
         <div class="gallery-grid" id="gallery-container">
             <!-- Los posts agregados desde Instagram aparecerán automáticamente aquí al inicio -->

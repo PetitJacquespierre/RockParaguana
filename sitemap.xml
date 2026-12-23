@@ -3,9 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rockparaguana.vercel.app/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://rockparaguana.vercel.app/img/flyer_the_family_bronx_2026.jpg</image:loc>
+      <image:title>The Family Bronx 2026 — Judibana (Medio Aliado Rock Paraguaná)</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://rockparaguana.vercel.app/img/og_cover.jpg</image:loc>
       <image:title>Rock Paraguaná — La Voz del Rock en Falcón</image:title>
